@@ -115,6 +115,9 @@ public class Utils {
             "org.smarttube.beta",
             "org.smarttube.stable",
             "app.smarttube.fdroid",
+            "com.alexspina.ambratube.beta",
+            "com.alexspina.ambratube.stable",
+            "com.alexspina.ambratube.fdroid",
     };
     public static final String[] BACKUP_PREFS = {
             "yt_service_prefs.xml",
