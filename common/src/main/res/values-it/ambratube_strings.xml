@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ambratube_parental_control">Controllo Parentale (AmbraTube)</string>
+    <string name="ambratube_parental_summary_status">Profilo: %1$s • Visti oggi: %2$s</string>
+    <string name="ambratube_time_unlimited">Illimitato</string>
+    <string name="ambratube_time_remaining_fmt">%1$d min visti / %2$d min rimasti</string>
+
+    <string name="ambratube_profile_category">Profilo di Protezione</string>
+    <string name="ambratube_profile_off">Libero (Nessun filtro)</string>
+    <string name="ambratube_profile_teen">Ragazzi (Moderato: blocca 18+ e parole)</string>
+    <string name="ambratube_profile_kids">Bambini (Stretto: 18+, Shorts, Live, parole)</string>
+    <string name="ambratube_profile_whitelist">Solo Canali Approvati (Whitelist)</string>
+
+    <string name="ambratube_pin_category">Sicurezza PIN Genitore</string>
+    <string name="ambratube_pin_set">Imposta PIN Genitore</string>
+    <string name="ambratube_pin_change">Cambia PIN Genitore</string>
+    <string name="ambratube_pin_remove">Rimuovi PIN Genitore</string>
+    <string name="ambratube_pin_enter">Inserisci PIN Genitore</string>
+    <string name="ambratube_pin_enter_new">Nuovo PIN Genitore (min 4 caratteri)</string>
+    <string name="ambratube_pin_too_short">Il PIN deve avere almeno 4 caratteri</string>
+    <string name="ambratube_pin_wrong">PIN errato</string>
+    <string name="ambratube_pin_saved">PIN Genitore salvato</string>
+    <string name="ambratube_pin_removed">PIN Genitore rimosso</string>
+
+    <string name="ambratube_filters_category">Filtri Contenuti</string>
+    <string name="ambratube_block_age_restricted">Blocca video 18+ / con limiti di età</string>
+    <string name="ambratube_block_shorts">Blocca YouTube Shorts</string>
+    <string name="ambratube_block_live">Blocca Dirette Live</string>
+    <string name="ambratube_disable_search">Disabilita Ricerca</string>
+    <string name="ambratube_disable_suggestions">Nascondi Video Suggeriti</string>
+
+    <string name="ambratube_channels_approved_title">Canali Approvati (Whitelist: %1$d)</string>
+    <string name="ambratube_channels_blocked_title">Canali Bloccati (AmbraTube: %1$d)</string>
+    <string name="ambratube_channel_add_manual">Aggiungi canale (nome o ID UC...)</string>
+    <string name="ambratube_channel_enter_hint">Nome canale o ID (es. UC...)</string>
+    <string name="ambratube_channel_approve_action">Approva canale (AmbraTube)</string>
+    <string name="ambratube_channel_unapprove_action">Rimuovi da canali approvati</string>
+    <string name="ambratube_channel_approved_toast">Canale aggiunto alla whitelist AmbraTube</string>
+    <string name="ambratube_channel_unapproved_toast">Canale rimosso dalla whitelist AmbraTube</string>
+    <string name="ambratube_channel_added_toast">Canale aggiunto</string>
+    <string name="ambratube_channel_removed_toast">Canale rimosso: %1$s</string>
+    <string name="ambratube_list_empty">Nessun elemento configurato</string>
+
+    <string name="ambratube_keywords_title">Parole Chiave Bloccate (%1$d personalizzate)</string>
+    <string name="ambratube_keywords_use_presets">Attiva lista sicurezza predefinita IT/EN</string>
+    <string name="ambratube_keywords_add">Aggiungi parola chiave da bloccare</string>
+    <string name="ambratube_keywords_hint">Parola chiave o frase</string>
+    <string name="ambratube_keyword_added_toast">Parola chiave aggiunta: %1$s</string>
+    <string name="ambratube_keyword_removed_toast">Parola chiave rimossa: %1$s</string>
+
+    <string name="ambratube_time_title">Tempo Giornaliero &amp; Fascia Oraria</string>
+    <string name="ambratube_daily_limit_title">Limite giornaliero: %1$s</string>
+    <string name="ambratube_daily_limit_off">Nessun limite giornaliero</string>
+    <string name="ambratube_daily_limit_minutes">%1$d minuti / giorno</string>
+    <string name="ambratube_time_window_start">Ora inizio consentita: %1$s</string>
+    <string name="ambratube_time_window_end">Ora fine consentita: %1$s</string>
+    <string name="ambratube_hour_disabled">Disattivata</string>
+    <string name="ambratube_hour_fmt">%1$02d:00</string>
+    <string name="ambratube_grant_15min">Sblocca +15 min oggi</string>
+    <string name="ambratube_grant_15min_done">Sbloccati +15 minuti</string>
+    <string name="ambratube_reset_timer_today">Azzera contatore di oggi</string>
+    <string name="ambratube_reset_timer_done">Contatore di oggi azzerato</string>
+
+    <string name="ambratube_sync_title">Regole JSON &amp; Sincronizzazione</string>
+    <string name="ambratube_export_json">Esporta JSON (ambratube-parental.json)</string>
+    <string name="ambratube_export_done">Esportato in: %1$s</string>
+    <string name="ambratube_import_json">Importa JSON (ambratube-parental.json)</string>
+    <string name="ambratube_import_done">Regole parentali importate</string>
+    <string name="ambratube_import_missing">File non trovato: %1$s</string>
+    <string name="ambratube_remote_url_set">Imposta URL remoto JSON</string>
+    <string name="ambratube_remote_url_hint">https://... o http://192.168.x.x/.../ambratube-parental.json</string>
+    <string name="ambratube_remote_auto_sync">Sincronizza da URL all\'avvio</string>
+    <string name="ambratube_remote_sync_now">Sincronizza da URL adesso</string>
+    <string name="ambratube_remote_sync_no_url">Imposta prima un URL JSON remoto</string>
+    <string name="ambratube_remote_sync_ok">Regole sincronizzate da URL</string>
+    <string name="ambratube_remote_sync_err">Errore sincronizzazione: %1$s</string>
+
+    <string name="ambratube_block_time_limit">AmbraTube: Limite giornaliero raggiunto</string>
+    <string name="ambratube_block_time_window">AmbraTube: Fuori dalla fascia oraria consentita</string>
+    <string name="ambratube_block_not_whitelisted">AmbraTube: Canale non presente nei canali approvati</string>
+    <string name="ambratube_block_channel">AmbraTube: Canale bloccato dal controllo parentale</string>
+    <string name="ambratube_msg_block_shorts">AmbraTube: Gli YouTube Shorts sono bloccati</string>
+    <string name="ambratube_msg_block_live">AmbraTube: Le dirette Live sono bloccate</string>
+    <string name="ambratube_block_keyword">AmbraTube: Bloccato dal filtro parole (%1$s)</string>
+    <string name="ambratube_block_search_disabled">AmbraTube: Ricerca disabilitata in questo profilo</string>
+    <string name="ambratube_block_search_keyword">AmbraTube: Ricerca bloccata dal filtro parole</string>
+    <string name="ambratube_close_video">Chiudi video</string>
+    <string name="ambratube_unlock_15min_pin">Sblocca +15 min (PIN Genitore)</string>
+</resources>

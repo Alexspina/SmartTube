@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.multidex.MultiDexApplication;
 import androidx.work.Configuration;
 
+import com.alexspina.ambratube.parental.ParentalPolicyJson; // [AMBRATUBE]
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.BrowseSection;
@@ -88,6 +89,7 @@ public class MainApplication extends MultiDexApplication implements Configuratio
         setupViewManager();
         // A live stream with only a SABR URL is asked its head over it, before the player exists (e.g. a prefetch)
         ExoMediaSourceFactory.installSabrLiveHead();
+        ParentalPolicyJson.syncOnStartupIfEnabled(this); // [AMBRATUBE]
     }
 
     /**

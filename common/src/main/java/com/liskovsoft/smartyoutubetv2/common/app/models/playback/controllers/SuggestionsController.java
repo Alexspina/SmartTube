@@ -5,6 +5,7 @@ import android.util.Pair;
 
 import androidx.core.content.ContextCompat;
 
+import com.alexspina.ambratube.parental.ParentalFilterEngine; // [AMBRATUBE]
 import com.liskovsoft.mediaserviceinterfaces.ContentService;
 import com.liskovsoft.mediaserviceinterfaces.MediaItemService;
 import com.liskovsoft.mediaserviceinterfaces.data.ChapterItem;
@@ -401,7 +402,7 @@ public class SuggestionsController extends BasePlayerController {
         int groupIndex = -1;
         int suggestRows = -1;
 
-        if (GeneralData.instance(getContext()).isChildModeEnabled() || getPlayerTweaksData().isSuggestionsDisabled()) {
+        if (GeneralData.instance(getContext()).isChildModeEnabled() || getPlayerTweaksData().isSuggestionsDisabled() || ParentalFilterEngine.shouldDisableSuggestions(getContext())) { // [AMBRATUBE]
             suggestRows = video.hasPlaylist() ? 1 : 0;
         }
 

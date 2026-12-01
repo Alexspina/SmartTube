@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu;
 
 import android.content.Context;
+import com.alexspina.ambratube.parental.ParentalSettingsPresenter; // [AMBRATUBE]
 import com.liskovsoft.mediaserviceinterfaces.MediaItemService;
 import com.liskovsoft.mediaserviceinterfaces.ServiceManager;
 import com.liskovsoft.mediaserviceinterfaces.data.FeedbackReasons.FeedbackItem;
@@ -480,6 +481,8 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
                     mDialogPresenter.closeDialog();
                     showHideBlockedChannelsSection(blockedChannelData);
                 }));
+
+        ParentalSettingsPresenter.appendApproveChannelMenuItem(getContext(), mDialogPresenter, mVideo, mCallback); // [AMBRATUBE]
     }
 
     private void showHideBlockedChannelsSection(BlockedChannelData blockedChannelData) {

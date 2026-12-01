@@ -2,9 +2,11 @@ package com.liskovsoft.smartyoutubetv2.common.app.presenters;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import com.alexspina.ambratube.parental.ParentalFilterEngine; // [AMBRATUBE]
 import com.liskovsoft.mediaserviceinterfaces.ContentService;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.mediaserviceinterfaces.data.SearchOptions;
+import com.liskovsoft.sharedutils.helpers.MessageHelpers; // [AMBRATUBE]
 import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.sharedutils.rx.RxHelper;
 import com.liskovsoft.smartyoutubetv2.common.R;
@@ -169,6 +171,18 @@ public class SearchPresenter extends BasePresenter<SearchView> implements VideoG
     }
 
     private void loadSearchResult(String searchText) {
+        // [AMBRATUBE] Parental search gate
+        ParentalFilterEngine.Decision searchDecision = ParentalFilterEngine.evaluateSearch(getContext(), searchText);
+        if (!searchDecision.allowed) {
+            disposeActions();
+            if (getView() != null) {
+                getView().clearSearch();
+                getView().showProgressBar(false);
+            }
+            MessageHelpers.showLongMessage(getContext(), ParentalFilterEngine.getLocalizedReason(getContext(), searchDecision));
+            return;
+        }
+
         Log.d(TAG, "Start search for '%s'", searchText);
 
         disposeActions();

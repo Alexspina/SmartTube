@@ -2,6 +2,7 @@ package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
 import android.os.Build.VERSION;
 
+import com.alexspina.ambratube.parental.ParentalFilterEngine; // [AMBRATUBE]
 import com.liskovsoft.mediaserviceinterfaces.MediaItemService;
 import com.liskovsoft.mediaserviceinterfaces.ServiceManager;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaFormat;
@@ -250,13 +251,23 @@ public class VideoLoaderController extends BasePlayerController {
             return;
         }
 
+        // [AMBRATUBE] Pre-playback parental check
+        ParentalFilterEngine.Decision preDecision = ParentalFilterEngine.evaluatePlayback(getContext(), video);
+        if (!preDecision.allowed) {
+            disposeActions();
+            getPlayer().showProgressBar(false);
+            MessageHelpers.showLongMessage(getContext(), ParentalFilterEngine.getLocalizedReason(getContext(), preDecision));
+            getPlayer().finish();
+            return;
+        }
+
         // Fix no progress on next video (the engine may still buffering a bit)
         //getPlayer().showProgressBar(true);
         Utils.post(mShowProgressBar);
         disposeActions();
 
         ServiceManager service = YouTubeServiceManager.instance();
-        service.allowRestrictedVideos(!getGeneralData().isChildModeEnabled());
+        service.allowRestrictedVideos(!getGeneralData().isChildModeEnabled() && !ParentalFilterEngine.shouldBlockAgeRestricted(getContext())); // [AMBRATUBE]
         MediaItemService mediaItemManager = service.getMediaItemService();
         mFormatInfoAction = mediaItemManager.getFormatInfoObserve(video.videoId)
                 .subscribe(this::processFormatInfo,
@@ -276,6 +287,15 @@ public class VideoLoaderController extends BasePlayerController {
         String bgImageUrl = null;
 
         getVideo().sync(formatInfo);
+
+        // [AMBRATUBE] Re-check parental rules once full channel/title metadata arrives
+        ParentalFilterEngine.Decision postDecision = ParentalFilterEngine.evaluatePlayback(getContext(), getVideo());
+        if (!postDecision.allowed) {
+            player.showProgressBar(false);
+            MessageHelpers.showLongMessage(getContext(), ParentalFilterEngine.getLocalizedReason(getContext(), postDecision));
+            player.finish();
+            return;
+        }
 
         // Fix stretched video for a couple milliseconds (before the onVideoSizeChanged gets called)
         applyAspectRatio(formatInfo);
